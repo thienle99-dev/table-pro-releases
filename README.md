@@ -51,6 +51,18 @@ The current release contains an Apple Silicon application bundle.
 
 If macOS shows a security warning for the first launch, open **System Settings → Privacy & Security** and allow the application, or use **Control-click → Open** in Finder.
 
+If macOS reports that the application is damaged, remove the quarantine attribute after copying the app:
+
+```bash
+xattr -d com.apple.quarantine /Applications/TablePro.app
+```
+
+For nested app files, use the recursive form:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/TablePro.app
+```
+
 ## Connecting to a database
 
 To create a connection, provide the driver and connection details required by your database, such as:
@@ -93,6 +105,7 @@ These safeguards reduce accidental changes but do not replace database permissio
 | File | Description |
 | --- | --- |
 | `TablePro.app.tar.gz` | macOS Apple Silicon application bundle |
+| `TablePro_0.1.0_aarch64.dmg` | macOS Apple Silicon disk image |
 
 Current release version: **0.1.0**.
 
